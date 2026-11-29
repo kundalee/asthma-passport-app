@@ -421,7 +421,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 colorFilter: const ColorFilter.mode(AppColors.primaryGreen, BlendMode.srcIn),
               ),
               const Text(
-                '今日檢測',
+                '居家檢測',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Colors.black, height: 1.5, letterSpacing: 0),
               ),
             ],
