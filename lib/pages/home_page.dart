@@ -506,7 +506,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   end: Alignment.bottomRight,
                   colors: [AppColors.philippineGreen, AppColors.jade],
                 ),
-                onTap: () => Navigator.of(context).pushNamed('/health-passport'),
+                onTap: _showHealthPassportNoticeDialog,
                 height: 80,
                 isRow: true,
                 subtitle: '醫護專用',
@@ -699,6 +699,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   ),
                 ],
               ),
+      ),
+    );
+  }
+
+  void _showHealthPassportNoticeDialog() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => CustomDialog(
+        iconPath: 'assets/icons/alert-info.svg',
+        content: '此功能為醫護專用，一般使用者不建議進入！',
+        buttonText: '我是醫護人員，繼續使用',
+        onButtonPressed: () {
+          Navigator.pop(dialogContext);
+          Navigator.of(context).pushNamed('/health-passport');
+        },
+        secondaryButtonText: '返回',
       ),
     );
   }

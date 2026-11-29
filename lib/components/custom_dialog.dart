@@ -14,6 +14,9 @@ class CustomDialog extends StatelessWidget {
   final String content;
   final String buttonText;
   final VoidCallback? onButtonPressed;
+  // When set, an outlined button is shown below the primary one.
+  final String? secondaryButtonText;
+  final VoidCallback? onSecondaryButtonPressed;
 
   const CustomDialog({
     super.key,
@@ -23,6 +26,8 @@ class CustomDialog extends StatelessWidget {
     required this.content,
     this.buttonText = '確認',
     this.onButtonPressed,
+    this.secondaryButtonText,
+    this.onSecondaryButtonPressed,
   });
 
   @override
@@ -64,6 +69,19 @@ class CustomDialog extends StatelessWidget {
                 borderRadius: 4,
               ),
             ),
+            if (secondaryButtonText != null)
+              SizedBox(
+                width: double.infinity,
+                child: CustomButton(
+                  text: secondaryButtonText!,
+                  onPressed: onSecondaryButtonPressed ?? () => Navigator.pop(context),
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.black,
+                  border: const BorderSide(color: AppColors.secondaryGray2),
+                  height: 37,
+                  borderRadius: 4,
+                ),
+              ),
           ],
         ),
       ),
