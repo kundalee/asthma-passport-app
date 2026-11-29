@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class KnowledgeBaseView extends StatefulWidget {
@@ -19,7 +20,12 @@ class _KnowledgeBaseViewState extends State<KnowledgeBaseView> {
   late final WebViewController _controller = WebViewController()
     ..setJavaScriptMode(JavaScriptMode.unrestricted)
     ..setBackgroundColor(Colors.transparent)
-    ..setNavigationDelegate(NavigationDelegate(onPageFinished: (_) => _finishLoading()))
+    ..setNavigationDelegate(
+      NavigationDelegate(
+        onPageFinished: (_) => _finishLoading(),
+        onNavigationRequest: _handleNavigationRequest,
+      ),
+    )
     ..loadFlutterAsset('assets/html/asthma_knowledge_base.html');
 
   @override
@@ -32,6 +38,16 @@ class _KnowledgeBaseViewState extends State<KnowledgeBaseView> {
   void dispose() {
     _loadingTimer?.cancel();
     super.dispose();
+  }
+
+  // Web links in the knowledge base (e.g. 環境部空氣品質監測網) open in the system browser
+  NavigationDecision _handleNavigationRequest(NavigationRequest request) {
+    final uri = Uri.tryParse(request.url);
+    if (uri != null && (uri.scheme == 'http' || uri.scheme == 'https')) {
+      launchUrl(uri, mode: LaunchMode.externalApplication);
+      return NavigationDecision.prevent;
+    }
+    return NavigationDecision.navigate;
   }
 
   void _finishLoading() {
