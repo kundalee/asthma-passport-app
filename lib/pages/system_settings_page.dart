@@ -126,7 +126,7 @@ class _SystemSettingsPageState extends State<SystemSettingsPage> {
       return;
     }
     if (index == 3) {
-      launchUrl(Uri.parse('https://apisvc.cch.org.tw/website/asthma'), mode: LaunchMode.externalApplication);
+      launchUrl(Uri.parse('https://web-apisvr2.cch.org.tw/TechQuery/Questionnaire.aspx?sort=7&ID=36849'), mode: LaunchMode.externalApplication);
       return;
     }
     if (index == 4) {
