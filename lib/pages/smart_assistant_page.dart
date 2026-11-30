@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
@@ -29,7 +32,7 @@ class _SmartAssistantPageState extends State<SmartAssistantPage> {
           )
         : const PlatformWebViewControllerCreationParams();
 
-    final controller = WebViewController.fromPlatformCreationParams(params)
+    final controller = WebViewController.fromPlatformCreationParams(params, onPermissionRequest: _handlePermissionRequest)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.white)
       ..setNavigationDelegate(NavigationDelegate(
@@ -48,6 +51,18 @@ class _SmartAssistantPageState extends State<SmartAssistantPage> {
       (controller.platform as AndroidWebViewController).setMediaPlaybackRequiresUserGesture(false);
     }
     return controller;
+  }
+
+  // The assistant's record button calls getUserMedia. Navigation is already pinned to the
+  // assistant's host, so grant microphone-only requests. iOS shows the system mic prompt
+  // (NSMicrophoneUsageDescription) itself; Android needs the app to hold RECORD_AUDIO first.
+  Future<void> _handlePermissionRequest(WebViewPermissionRequest request) async {
+    final onlyMicrophone = request.types.every((type) => type == WebViewPermissionResourceType.microphone);
+    if (!onlyMicrophone || (Platform.isAndroid && !(await Permission.microphone.request()).isGranted)) {
+      await request.deny();
+      return;
+    }
+    await request.grant();
   }
 
   // Keep the assistant in the app; links it opens to other sites go to the external browser
