@@ -8,6 +8,7 @@ import '../../../models/passport_models.dart';
 import '../../../theme/app_colors.dart';
 import '../../../components/custom_button.dart';
 import '../../../components/card_container.dart';
+import '../../../components/custom_dialog.dart';
 import '../../../services/api_service.dart';
 
 class HealthReportView extends StatefulWidget {
@@ -58,6 +59,22 @@ class _HealthReportViewState extends State<HealthReportView> {
     } finally {
       if (mounted) setState(() => isDownloading = false);
     }
+  }
+
+  void _showNewPlanNoticeDialog() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => CustomDialog(
+        iconPath: 'assets/icons/alert-info.svg',
+        content: '此功能為醫護專用，一般使用者不建議進入！',
+        buttonText: '我是醫護人員，繼續使用',
+        onButtonPressed: () {
+          Navigator.pop(dialogContext);
+          widget.onSwitchView(2);
+        },
+        secondaryButtonText: '返回',
+      ),
+    );
   }
 
   @override
@@ -119,7 +136,7 @@ class _HealthReportViewState extends State<HealthReportView> {
               width: double.infinity,
               child: CustomButton(
                 text: '填寫新計畫',
-                onPressed: () => widget.onSwitchView(2),
+                onPressed: _showNewPlanNoticeDialog,
                 backgroundColor: AppColors.primaryGreen,
                 padding: const EdgeInsets.all(12),
                 borderRadius: 4,
