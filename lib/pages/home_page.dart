@@ -218,7 +218,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 _headerNavSvg('assets/icons/emergency.svg', Colors.red, false),
                 Colors.red,
                 false,
-                () => Navigator.of(context).pushNamed('/emergency-contact'),
+                isLoggedIn
+                    ? () => Navigator.of(context).pushNamed('/emergency-contact')
+                    : () => Navigator.of(context).pushReplacementNamed('/login'),
               ),
             ],
           ),
