@@ -49,34 +49,6 @@ class _NewPlanViewState extends State<NewPlanView> {
     'acute': '氣喘急性發作',
   };
 
-  final Map<String, List<String>> resultPoints = {
-    'full': [
-      '需要氣喘緩解症狀的藥物每週不超過 2 天。',
-      '夜間無氣喘症狀。',
-      '白天沒有氣喘症狀。',
-      '我能完成我的所有活動。',
-    ],
-    'partial': [
-      '需要氣喘SABA緩解藥物比平常多或每週超過 2 天。',
-      '半夜會因氣喘醒來。',
-      '白天有氣喘症狀。',
-      '因氣喘而使活動受限。',
-    ],
-    'poor': [
-      '氣喘SABA緩解藥物效果未達3小時。',
-      '夜間經常因氣喘症狀醒來。',
-      '白天有氣喘症狀。',
-      '感覺呼吸困難。',
-    ],
-    'acute': [
-      '氣喘SABA緩解藥物完全無效。',
-      '無法說完整一句話。',
-      '呼吸極度困難。',
-      '感覺氣喘已失控。',
-      '嘴唇發紫。',
-    ],
-  };
-
   final Map<String, Color> resultColors = {
     'full': AppColors.secondaryGreen,
     'partial': AppColors.secondaryYellow,
@@ -585,7 +557,7 @@ class _NewPlanViewState extends State<NewPlanView> {
     }
 
     final title = levelDescriptions[selectedLevel] ?? '';
-    final points = resultPoints[selectedLevel] ?? [];
+    final points = planLevelPoints[title] ?? [];
     final bgColor = resultColors[selectedLevel] ?? Colors.white;
     final iconColor = resultIconColors[selectedLevel] ?? Colors.grey;
 

@@ -37,6 +37,35 @@ const Map<String, Color> planLevelIconColors = {
   '氣喘急性發作': AppColors.primaryRed,
 };
 
+// Symptoms that describe each level, in display order.
+const Map<String, List<String>> planLevelPoints = {
+  '氣喘完全控制': [
+    '需要氣喘緩解症狀的藥物每週不超過 2 天。',
+    '夜間無氣喘症狀。',
+    '白天沒有氣喘症狀。',
+    '我能完成我的所有活動。',
+  ],
+  '氣喘部分控制': [
+    '需要氣喘SABA緩解藥物比平常多或每週超過 2 天。',
+    '半夜會因氣喘醒來。',
+    '白天有氣喘症狀。',
+    '因氣喘而使活動受限。',
+  ],
+  '氣喘控制不佳': [
+    '氣喘SABA緩解藥物效果未達3小時。',
+    '夜間經常因氣喘症狀醒來。',
+    '白天有氣喘症狀。',
+    '感覺呼吸困難。',
+  ],
+  '氣喘急性發作': [
+    '氣喘SABA緩解藥物完全無效。',
+    '無法說完整一句話。',
+    '呼吸極度困難。',
+    '感覺氣喘已失控。',
+    '嘴唇發紫。',
+  ],
+};
+
 const Map<String, String> planLevelIconPaths = {
   '氣喘部分控制': 'assets/icons/alert-info.svg',
   '氣喘控制不佳': 'assets/icons/alert-info.svg',
@@ -68,9 +97,6 @@ class PlanReportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final levelBgColor = planLevelBackgroundColors[statusLevel] ?? AppColors.honeydew;
-    final levelIconColor = planLevelIconColors[statusLevel] ?? AppColors.primaryGreen;
-    final levelIconPath = planLevelIconPaths[statusLevel] ?? 'assets/icons/check.svg';
     final isAcute = statusLevel == '氣喘急性發作';
 
     return CardContainer(
@@ -109,26 +135,7 @@ class PlanReportCard extends StatelessWidget {
               spacing: 8,
               children: [
                 const Text('氣喘控制狀況', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Colors.black, height: 1.5, letterSpacing: 0)),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                  decoration: BoxDecoration(color: levelBgColor, borderRadius: BorderRadius.circular(10)),
-                  child: Row(
-                    spacing: 8,
-                    children: [
-                      SvgPicture.asset(
-                        levelIconPath,
-                        width: 24,
-                        height: 24,
-                        colorFilter: ColorFilter.mode(levelIconColor, BlendMode.srcIn),
-                      ),
-                      Text(
-                        statusLevel ?? '無資料',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: levelIconColor, height: 1.5, letterSpacing: 0),
-                      ),
-                    ],
-                  ),
-                ),
+                for (final level in planLevelPoints.keys) _buildLevelCard(level, selected: level == statusLevel),
               ],
             ),
           ),
@@ -178,6 +185,54 @@ class PlanReportCard extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Every level is listed; the chosen one gets a border in its accent color.
+  Widget _buildLevelCard(String level, {required bool selected}) {
+    final iconColor = planLevelIconColors[level] ?? AppColors.primaryGreen;
+    const textStyle = TextStyle(fontSize: 14, fontWeight: FontWeight.normal, color: Colors.black, height: 1.71, letterSpacing: 0);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      decoration: BoxDecoration(
+        color: planLevelBackgroundColors[level],
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: selected ? iconColor : Colors.transparent, width: 2),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Row(
+            spacing: 8,
+            children: [
+              SvgPicture.asset(
+                planLevelIconPaths[level] ?? 'assets/icons/check.svg',
+                width: 24,
+                height: 24,
+                colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+              ),
+              Text(level, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: iconColor, height: 1.5, letterSpacing: 0)),
+            ],
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 4,
+            children: [
+              for (final point in planLevelPoints[level]!)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('• ', style: textStyle),
+                    Expanded(child: Text(point, style: textStyle)),
+                  ],
+                ),
+            ],
           ),
         ],
       ),
