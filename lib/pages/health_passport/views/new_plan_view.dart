@@ -946,11 +946,7 @@ class _NewPlanViewState extends State<NewPlanView> {
               ),
             ],
           ),
-          Image.asset(
-            'assets/images/emergency_instruction.png',
-            width: double.infinity,
-            fit: BoxFit.contain,
-          ),
+          const EmergencyInstructions(),
         ],
       ),
     );

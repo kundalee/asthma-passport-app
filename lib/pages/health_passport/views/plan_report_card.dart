@@ -80,6 +80,69 @@ const Map<String, String> planLevelIconPaths = {
   '氣喘急性發作': 'assets/icons/emergency.svg',
 };
 
+// The 緊急措施 steps for an acute attack, shown on the new-plan form and in
+// the report when the level is 氣喘急性發作.
+class EmergencyInstructions extends StatelessWidget {
+  const EmergencyInstructions({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          _buildStep(1, 'assets/icons/emergency.svg', '立即撥打救護車', '電話撥打 119'),
+          _buildStep(2, 'assets/icons/healing.svg', '進行氣喘發作緊急處理', '趕快使用氣喘專用藥物'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStep(int number, String iconPath, String title, String subtitle) {
+    return Row(
+      spacing: 12,
+      children: [
+        Container(
+          width: 24,
+          height: 24,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: AppColors.primaryRed, borderRadius: BorderRadius.circular(4)),
+          child: Text('$number', style: const TextStyle(fontSize: 14, color: Colors.white, height: 1, letterSpacing: 0)),
+        ),
+        Container(
+          width: 48,
+          height: 48,
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(color: AppColors.primaryRed, borderRadius: BorderRadius.circular(8)),
+          child: SvgPicture.asset(iconPath, width: 32, height: 32, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn)),
+        ),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 2,
+            children: [
+              // IntrinsicWidth keeps the line as wide as the title.
+              IntrinsicWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 2,
+                  children: [
+                    Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500, color: Colors.black, height: 1.6, letterSpacing: 0)),
+                    Container(height: 2, color: Colors.black),
+                  ],
+                ),
+              ),
+              Text(subtitle, style: const TextStyle(fontSize: 16, color: Colors.black, height: 1.625, letterSpacing: 0)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 // The 行動計畫指派報告 card shared by NewPlanView's in-progress-form preview
 // and PassportPlanView's read-only view of a saved plan — same layout,
 // different data sources.
@@ -149,10 +212,7 @@ class PlanReportCard extends StatelessWidget {
           ),
           const Divider(height: 4, thickness: 4, color: AppColors.sweetGrey),
           if (isAcute)
-            Container(
-              padding: const EdgeInsets.all(8),
-              child: Image.asset('assets/images/emergency_instruction.png', width: double.infinity, fit: BoxFit.contain),
-            )
+            const EmergencyInstructions()
           else ...[
             _buildMedicationList('控制藥物', controlMeds),
             _buildMedicationList('緩解藥物', reliefMeds, asNeeded: true),
