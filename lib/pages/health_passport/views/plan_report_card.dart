@@ -37,6 +37,14 @@ const Map<String, Color> planLevelIconColors = {
   '氣喘急性發作': AppColors.primaryRed,
 };
 
+// Border drawn around the selected level in the report.
+const Map<String, Color> planLevelBorderColors = {
+  '氣喘完全控制': AppColors.primaryGreen,
+  '氣喘部分控制': AppColors.primaryYellow,
+  '氣喘控制不佳': AppColors.primaryOrangeL,
+  '氣喘急性發作': AppColors.primaryRed,
+};
+
 // Symptoms that describe each level, in display order.
 const Map<String, List<String>> planLevelPoints = {
   '氣喘完全控制': [
@@ -202,7 +210,7 @@ class PlanReportCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: planLevelBackgroundColors[level],
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: selected ? iconColor : Colors.transparent, width: 2),
+        border: Border.all(color: selected ? planLevelBorderColors[level] ?? iconColor : Colors.transparent, width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -49,11 +49,12 @@ class AppColors {
   static const Color rawSienna = Color(0xFFC35E18);
   static const Color primaryOrange = Color(0xFFDA4F1E); // Primary/Orange
   static const Color metallicOrange = Color(0xFFF97316);
+  static const Color primaryOrangeL = Color(0xFFEF8201); // Primary/Orange-L
   static const Color secondaryOrange = Color(0xFFF5DED6); // Secondary/Orange
 
   // Reds & Pinks
   static const Color poppy = Color(0xFFDC2626);
-  static const Color primaryRed = Color(0xFFE7000B); // Primary/Red
+  static const Color primaryRed = Color(0xFFE50112); // Primary/Red
   static const Color digitalRed = Color(0xFFFF0000);
   static const Color comfortingLightRed = Color(0xFFEF6464);
   static const Color darkRed = Color(0xFFF54C5F); // Dark/Red
