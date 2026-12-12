@@ -1,13 +1,14 @@
 # Miscellaneous
 *.class
 *.lock
+# Lock files that pin app dependencies are committed
+!/pubspec.lock
+!/ios/Podfile.lock
 *.log
 *.pyc
 *.swp
 .buildlog/
 .history
-
-
 
 # Flutter repo-specific
 /bin/cache/
@@ -119,3 +120,6 @@ app.*.symbols
 !/dev/ci/**/Gemfile.lock
 
 .DS_Store
+
+# FVM Version Cache
+.fvm/
